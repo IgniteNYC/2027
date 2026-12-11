@@ -86,10 +86,11 @@ document.addEventListener('DOMContentLoaded', function() {
         notification.className = `notification notification-${type}`;
         notification.innerHTML = `
             <div class="notification-content">
-                <span>${message}</span>
+                <span></span>
                 <button class="notification-close">&times;</button>
             </div>
         `;
+        notification.querySelector('span').textContent = message;
 
         // Add styles if not already present
         if (!document.querySelector('style[data-notification]')) {
@@ -231,14 +232,14 @@ document.addEventListener('DOMContentLoaded', function() {
     // ============================================
 
     const parallaxElements = document.querySelectorAll('[style*="background-image"]');
-    
+
     if (parallaxElements.length > 0 && window.innerWidth > 768) {
         window.addEventListener('scroll', () => {
             parallaxElements.forEach(el => {
                 const scrollPosition = window.scrollY;
                 const elementOffset = el.offsetTop;
                 const distance = scrollPosition - elementOffset;
-                
+
                 if (distance > -1000 && distance < 1000) {
                     const parallaxValue = distance * 0.5;
                     el.style.backgroundPosition = `center ${parallaxValue}px`;
@@ -281,7 +282,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const track = this.closest('.track-card');
             const trackName = track ? track.querySelector('h3').textContent : 'this track';
             showNotification(`Loading more information about ${trackName}...`, 'info');
-            
+
             // In a real application, this would navigate to a track page
             // window.location.href = `/sessions/${trackName.toLowerCase()}`;
         });
